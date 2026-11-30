@@ -1,0 +1,75 @@
+[mgr]
+prepend_keymap = [
+  # cut / delete (ranger: dd cut, dD delete, dT trash)
+  { on = ["d", "d"], run = "yank --cut",           desc = "Cut" },
+  { on = ["d", "D"], run = "remove --permanently", desc = "Delete permanently" },
+  { on = ["d", "T"], run = "remove",               desc = "Trash" },
+
+  # paste variants (ranger: po overwrite, pl symlink, pL relative, phl hardlink)
+  { on = ["p", "p"], run = "paste",                 desc = "Paste" },
+  { on = ["p", "o"], run = "paste --force",         desc = "Paste, overwrite" },
+  { on = ["p", "l"], run = "link",                  desc = "Symlink" },
+  { on = ["p", "L"], run = "link --relative",       desc = "Relative symlink" },
+  { on = ["p", "h", "l"], run = "hardlink",         desc = "Hardlink" },
+
+  # unyank (ranger: uy)
+  { on = ["u", "y"], run = "unyank",                desc = "Cancel yank/cut" },
+  { on = ["u", "v"], run = "toggle_all --state=off", desc = "Deselect all" },
+
+  # selection (ranger: space toggles and moves down, v inverts)
+  { on = "<Space>",  run = ["toggle", "arrow 1"],   desc = "Toggle and move down" },
+  { on = "v",        run = "toggle_all",            desc = "Invert selection" },
+
+  # rename (ranger: cw, a, A, I)
+  { on = ["c", "w"], run = "rename --cursor=before_ext", desc = "Rename" },
+  { on = "a",        run = "rename --cursor=end",   desc = "Rename, append" },
+  { on = "A",        run = "rename --cursor=before_ext", desc = "Rename, before ext" },
+  { on = "I",        run = "rename --cursor=start", desc = "Rename, prepend" },
+
+  # hidden files
+  { on = ["z", "h"], run = "hidden toggle",         desc = "Toggle hidden" },
+
+  # goto
+  { on = ["g", "h"], run = "cd ~",                  desc = "Home" },
+  { on = ["g", "r"], run = "cd /",                  desc = "Root" },
+  { on = ["g", "/"], run = "cd /",                  desc = "Root" },
+  { on = ["g", "e"], run = "cd /etc",               desc = "/etc" },
+  { on = ["g", "u"], run = "cd /usr",               desc = "/usr" },
+  { on = ["g", "d"], run = "cd /dev",               desc = "/dev" },
+  { on = ["g", "o"], run = "cd /opt",               desc = "/opt" },
+  { on = ["g", "v"], run = "cd /var",               desc = "/var" },
+  { on = ["g", "m"], run = "cd /media",             desc = "/media" },
+  { on = ["g", "M"], run = "cd /mnt",               desc = "/mnt" },
+  { on = ["g", "s"], run = "cd /srv",               desc = "/srv" },
+
+  # sort (lowercase = ascending, uppercase = reverse)
+  { on = ["o", "n"], run = "sort natural --reverse=no",       desc = "Natural" },
+  { on = ["o", "N"], run = "sort natural --reverse",          desc = "Natural, reverse" },
+  { on = ["o", "b"], run = "sort alphabetical --reverse=no",  desc = "Alphabetical" },
+  { on = ["o", "B"], run = "sort alphabetical --reverse",     desc = "Alphabetical, reverse" },
+  { on = ["o", "s"], run = "sort size --reverse=no",          desc = "Size" },
+  { on = ["o", "S"], run = "sort size --reverse",             desc = "Size, reverse" },
+  { on = ["o", "m"], run = "sort mtime --reverse=no",         desc = "Modified" },
+  { on = ["o", "M"], run = "sort mtime --reverse",            desc = "Modified, reverse" },
+  { on = ["o", "c"], run = "sort btime --reverse=no",         desc = "Created" },
+  { on = ["o", "C"], run = "sort btime --reverse",            desc = "Created, reverse" },
+  { on = ["o", "e"], run = "sort extension --reverse=no",     desc = "Extension" },
+  { on = ["o", "E"], run = "sort extension --reverse",        desc = "Extension, reverse" },
+
+  # tabs (ranger: gn new, gc close, gt/gT switch)
+  { on = ["g", "n"], run = "tab_create --current",  desc = "New tab" },
+  { on = ["g", "c"], run = "tab_close",             desc = "Close tab" },
+  { on = ["g", "t"], run = "tab_switch 1 --relative",  desc = "Next tab" },
+  { on = ["g", "T"], run = "tab_switch -1 --relative", desc = "Previous tab" },
+
+  # misc
+  { on = "S",        run = 'shell "$SHELL" --block', desc = "Shell here" },
+  { on = ["Z", "Z"], run = "quit",                  desc = "Quit" },
+    # compress plugin
+  { on = ["c", "a", "a"], run = "plugin compress",      desc = "Archive selected files" },
+  { on = ["c", "a", "p"], run = "plugin compress -p",   desc = "Archive selected files (password)" },
+  { on = ["c", "a", "h"], run = "plugin compress -ph",  desc = "Archive selected files (password+header)" },
+  { on = ["c", "a", "l"], run = "plugin compress -l",   desc = "Archive selected files (compression level)" },
+  { on = ["c", "a", "u"], run = "plugin compress -phl", desc = "Archive selected files (password+header+level)" },
+]
+

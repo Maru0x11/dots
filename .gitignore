@@ -1,0 +1,49 @@
+# --- secrets (global) ---
+.env
+.env.*
+*secret*
+*token*
+*credentials*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+
+# --- junk (global) ---
+*.log
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+.DS_Store
+
+# --- nvim ---
+# lazy-lock.json: keep it committed if you want reproducible plugins
+nvim/.config/nvim/.netrwhist
+nvim/.config/nvim/spell/*.spl
+nvim/.config/nvim/plugin/packer_compiled.lua
+nvim/.config/nvim/.luarc.json
+
+# --- kitty ---
+kitty/.config/kitty/*.session
+kitty/.config/kitty/sockets/
+kitty/.config/kitty/*.bak
+
+# --- mpv ---
+mpv/.config/mpv/watch_later/
+mpv/.config/mpv/cache/
+mpv/.config/mpv/saved-props.json
+
+# --- yazi ---
+# plugins and flavors are restored from package.toml with `ya pkg install`
+yazi/.config/yazi/plugins/
+yazi/.config/yazi/flavors/
+
+# --- noctalia ---
+# generated files (verify names with git status after first stow)
+noctalia/.config/noctalia/colors.json
+noctalia/.config/noctalia/cache/
+
+# --- rmpc ---
+rmpc/.config/rmpc/cache/

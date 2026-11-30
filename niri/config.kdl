@@ -1,0 +1,225 @@
+// niri config converted from mango (bind.conf + config.conf + tag.conf)
+// Place at ~/.config/niri/config.kdl
+// niri auto-reloads on save, so no reload bind.
+
+
+
+environment {
+    PATH "/home/maru/.local/bin:/usr/local/bin:/usr/bin:/bin"
+}
+
+input {
+    keyboard {
+        xkb {
+            options "ctrl:nocaps"
+        }
+        repeat-delay 600
+        repeat-rate 25
+        numlock
+    }
+
+    touchpad {
+        tap
+        drag true
+        drag-lock
+        dwt
+        accel-speed 0.0
+        accel-profile "adaptive"
+    }
+
+    mouse {
+        accel-speed 0.0
+        accel-profile "adaptive"
+    }
+
+    focus-follows-mouse
+    warp-mouse-to-focus
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+layout {
+    gaps 20
+    center-focused-column "never"
+    // always-center-single-column
+    default-column-width { proportion 0.5; }
+    preset-column-widths {
+	proportion 0.33333
+	proportion 0.5
+	proportion 0.66667
+    }    // border_px / focus_color / border_color / urgent_color
+    border {
+	width 4
+	active-color "#8BAA9B"
+	inactive-color "#444444"
+	urgent-color "#ad401f"
+    }
+
+    // root_color
+    background-color "#201b14"
+}
+
+// Autostart
+spawn-at-startup "sh" "-lc" "noctalia"
+spawn-at-startup "sh" "-lc" "awww-daemon"
+spawn-at-startup "sh" "-lc" "fcitx5 -d --replace"
+spawn-at-startup "sh" "-lc" "wl-copy --clear; rm -rf ~/.cache/elephant/clipboard*; exec vicinae server"
+
+
+// Rules
+window-rule {
+    // border_radius=6
+    geometry-corner-radius 6
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="spf.fullscreen"
+    open-maximized true
+}
+
+window-rule {
+    // unfocused_opacity=0.85
+    match is-active=false
+    opacity 0.65
+}
+
+window-rule {
+    // shadow_only_floating=1
+    match is-floating=true
+    shadow {
+        on
+        softness 15
+        spread 12
+        offset x=0 y=0
+        color "#000000ff"
+    }
+}
+
+// Animations (mango curves -> cubic-bezier; slide animations don't exist in niri)
+animations {
+    window-open {
+        duration-ms 400
+        curve "cubic-bezier" 0.46 1.0 0.29 1.0
+    }
+    window-close {
+        duration-ms 800
+        curve "cubic-bezier" 0.08 0.92 0.0 1.0
+    }
+    window-movement {
+        duration-ms 500
+        curve "cubic-bezier" 0.46 1.0 0.29 1.0
+    }
+    horizontal-view-movement {
+        duration-ms 400
+        curve "cubic-bezier" 0.46 1.0 0.29 1.0
+    }
+    workspace-switch {
+        duration-ms 350
+        curve "cubic-bezier" 0.46 1.0 0.29 1.0
+    }
+}
+
+binds {
+    // menu and terminal
+    Super+Return { spawn "kitty"; }
+    Super+D { spawn "vicinae" "toggle"; }
+
+    // file manager
+    Super+M { spawn "nautilus"; }
+    Super+Shift+M { spawn "kitty"  "--class=spf.fullscreen" "-e" "yazi"; }
+
+    Super+Q { close-window; }
+
+    // screenshot
+    Print { screenshot; }
+
+    // focus
+    Super+H { focus-column-left; }
+    Super+L { focus-column-right; }
+    Super+K { focus-window-up; }
+    Super+J { focus-window-down; }
+    Super+Tab { focus-column-right-or-first; }
+    Super+Shift+N { focus-window-down-or-column-right; }
+    Super+U { focus-window-previous; }
+    Alt+Tab { focus-window-previous; }
+
+    // swap/move
+    Super+Shift+H { move-column-left; }
+    Super+Shift+L { move-column-right; }
+    Super+Shift+K { move-window-up; }
+    Super+Shift+J { move-window-down; }
+
+    // // movewin (floating windows only)
+    // Ctrl+Shift+K { move-floating-window y="-50"; }
+    // Ctrl+Shift+J { move-floating-window y="+50"; }
+    // Ctrl+Shift+H { move-floating-window x="-50"; }
+    // Ctrl+Shift+L { move-floating-window x="+50"; }
+ 
+    // //   resizewin
+    Super+Ctrl+K { set-window-height "-50"; }
+    Super+Ctrl+J { set-window-height "+50"; }
+    Super+Ctrl+H { set-column-width "-50"; }
+    Super+Ctrl+L { set-column-width "+50"; }
+
+    // window state
+    Super+Space { toggle-window-floating; }
+    Super+F { maximize-column; }
+    Super+Shift+F { fullscreen-window; }
+
+    // incnmaster analog: stack/unstack windows in a column
+    Super+E { consume-window-into-column; }
+    Super+T { expel-window-from-column; }
+
+    // tags -> workspaces
+    Super+1 { focus-workspace 1; }
+    Super+2 { focus-workspace 2; }
+    Super+3 { focus-workspace 3; }
+    Super+4 { focus-workspace 4; }
+    Super+5 { focus-workspace 5; }
+    Super+6 { focus-workspace 6; }
+    Super+7 { focus-workspace 7; }
+    Super+8 { focus-workspace 8; }
+    Super+9 { focus-workspace 9; }
+
+    Super+Shift+1 { move-window-to-workspace 1; }
+    Super+Shift+2 { move-window-to-workspace 2; }
+    Super+Shift+3 { move-window-to-workspace 3; }
+    Super+Shift+4 { move-window-to-workspace 4; }
+    Super+Shift+5 { move-window-to-workspace 5; }
+    Super+Shift+6 { move-window-to-workspace 6; }
+    Super+Shift+7 { move-window-to-workspace 7; }
+    Super+Shift+8 { move-window-to-workspace 8; }
+    Super+Shift+9 { move-window-to-workspace 9; }
+
+    // axisbind
+    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Alt+WheelScrollUp cooldown-ms=150 { focus-column-left; }
+    Alt+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+    Super+Shift+WheelScrollUp cooldown-ms=150 { move-column-left; }
+    Super+Shift+WheelScrollDown cooldown-ms=150 { move-column-right; }
+
+    // brightness
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    // mic / audio mute
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_SOURCE@" "toggle"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_SINK@" "toggle"; }
+
+    // added, no mango equivalent in your files
+    Super+O { toggle-overview; }
+    // Super+Shift+E { quit; }
+}
+
+include "noctalia.kdl"
