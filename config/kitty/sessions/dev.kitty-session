@@ -1,0 +1,9 @@
+new_tab editor
+layout splits
+cd ~
+launch --title edit nvim
+launch --location=vsplit --title shell
+
+new_tab logs
+layout tall
+launch btop
