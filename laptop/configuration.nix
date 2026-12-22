@@ -38,7 +38,8 @@
 	enable = true;
 	type = "fcitx5";
 	fcitx5.waylandFrontend = true;
-	fcitx5.addons = [pkgs.fcitx5-mozc];
+	fcitx5.addons = [pkgs.fcitx5-mozc
+	pkgs.fcitx5-mcbopomofo];
  };
 
 
@@ -46,8 +47,18 @@
 
 fonts.packages = with pkgs; [
    iosevka nerd-fonts.iosevka    
-  noto-fonts-cjk-sans noto-fonts-cjk-serif ipafont
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif ipafont
 ];
+
+# Taiwanese mandarin fonts  + jp fonts 
+
+fontconfig.defaultFonts = {
+    sansSerif = [ "Noto Sans CJK TC" "Noto Sans CJK JP" ];
+    serif     = [ "Noto Serif CJK TC" "Noto Serif CJK JP" ];
+    monospace = [ "Noto Sans Mono CJK TC" ];
+  };
+
 
 
   # Configure keymap in X11

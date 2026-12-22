@@ -22,17 +22,6 @@ in
     programs.obs-studio.enable = true;
 
     home.packages = with pkgs; [
-	gcc
-	    git
-	    neovim
-	    ripgrep
-	    nil
-	    nixpkgs-fmt
-	    nodejs
-	    fd 
-	    tree-sitter
-	    go
-	    zig
 	    lsd
 	    zoxide
 	    kitty
@@ -78,9 +67,18 @@ in
 	   cmake
 	   gnumake
 	   python3
-	   clang
-	   clang-tools
-
+	   # clang
+	    gcc
+	    git
+	    neovim
+	    ripgrep
+	    nil
+	    nixpkgs-fmt
+	    nodejs
+	    fd 
+	    tree-sitter
+	    go
+	    zig
 	    ];
 
     xdg = {
