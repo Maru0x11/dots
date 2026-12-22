@@ -1,25 +1,27 @@
 {
  description = "nix os";
 
-inputs = {
- nixpkgs.url = "nixpkgs/nixos-26.11";
- home-manager = {
-       url = "github:nix-community/home-manager/release-26.11";
-       inputs.nixpkgs.follows = "nixpkgs";
-   };
-  noctalia.url = "github:noctalia-dev/noctalia";
-  
-  zen-browser = {
-	url = "github:0xc000022070/zen-browser-flake";
-	inputs.nixpkgs.follows = "nixpkgs";
-   };
+ inputs = {
+     nixpkgs.url = "nixpkgs/nixos-26.11";
+     home-manager = {
+	 url = "github:nix-community/home-manager/release-26.11";
+	 inputs.nixpkgs.follows = "nixpkgs";
+     };
+     noctalia.url = "github:noctalia-dev/noctalia";
 
-  luciole.url = "github:noctalia-dev/luciole";
-};
+     luciole.url = "github:noctalia-dev/luciole";
+
+     helium = {
+	 url = "github:AlvaroParker/helium-nix";
+	 inputs.nixpkgs.follows = "nixpkgs";
+     };
+
+     antigravity.url = "github:Hy4ri/antigravity-flake";
+ };
 
 
-outputs = inputs@{self, nixpkgs, home-manager, ...}: {
-  nixosConfigurations.maru-laptop = nixpkgs.lib.nixosSystem {
+ outputs = inputs@{self, nixpkgs, home-manager, ...}: {
+     nixosConfigurations.maru-laptop = nixpkgs.lib.nixosSystem {
 
 	system = "x86_64-linux";
 	specialArgs = {inherit inputs;};
@@ -42,7 +44,7 @@ outputs = inputs@{self, nixpkgs, home-manager, ...}: {
 
 
 
-};
+ };
 
 
 

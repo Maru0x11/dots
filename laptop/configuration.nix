@@ -125,13 +125,24 @@ services.qbittorrent = {
   webuiPort = 8080;
 };
 
+programs.appimage = {
+  enable = true;
+  binfmt = true;
+};
+
+security.rtkit.enable = true;
+services.pipewire = {
+    enable = true; # if not already enabled
+	alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+};
 
 
 #sys packages 
 environment.systemPackages = with pkgs; [
   vim 
   zsh
-  git
 
  asusctl
 
