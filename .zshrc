@@ -37,3 +37,7 @@ alias lh='lsd -lah'
 alias ytsong='yt-dlp -i -x -f ba --embed-thumbnail --add-metadata'
 alias nix-rebuild='sudo nixos-rebuild switch --flake ~/dots#maru-laptop'
    
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/maru/.local/bin:$PATH"

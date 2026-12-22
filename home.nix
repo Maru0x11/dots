@@ -59,7 +59,9 @@ in
 	    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.default
-
+	    
+	    qbittorrent
+	    tauon
 	    vesktop 
 	    anki
 	    telegram-desktop
