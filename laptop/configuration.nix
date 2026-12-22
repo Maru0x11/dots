@@ -51,16 +51,6 @@ fonts.packages = with pkgs; [
     noto-fonts-cjk-serif ipafont
 ];
 
-# Taiwanese mandarin fonts  + jp fonts 
-
-fontconfig.defaultFonts = {
-    sansSerif = [ "Noto Sans CJK TC" "Noto Sans CJK JP" ];
-    serif     = [ "Noto Serif CJK TC" "Noto Serif CJK JP" ];
-    monospace = [ "Noto Sans Mono CJK TC" ];
-  };
-
-
-
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
