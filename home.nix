@@ -72,12 +72,15 @@ in
     
 	   pavucontrol 
 
-	    #dev
-	    rustup
-	    ninja
-	    cmake
-	    gnumake
-	    python3
+    #dev
+	   rustup
+	   ninja
+	   cmake
+	   gnumake
+	   python3
+	   clang
+	   clang-tools
+
 	    ];
 
     xdg = {
