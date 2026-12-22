@@ -17,6 +17,7 @@
      };
 
      antigravity.url = "github:Hy4ri/antigravity-flake";
+     bookokrat.url = "github:bugzmanov/bookokrat";
  };
 
 
