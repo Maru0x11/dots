@@ -26,7 +26,6 @@ in
 	    zoxide
     
 	    p7zip
-	    7zz
 
 	    kitty
 	    mpv
