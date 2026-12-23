@@ -45,14 +45,23 @@
 	]; };
 
 
-#fonts 
+    #fonts 
 
     fonts.packages = with pkgs; [
-	iosevka nerd-fonts.iosevka    
+	    iosevka nerd-fonts.iosevka    
 	    noto-fonts-cjk-sans
 	    noto-fonts-cjk-serif ipafont
 	    hanazono  # fallback for rare CJK characters
+	    lxgw-wenkai-tc
+	    noto-fonts-cjk-serif
     ];
+
+# font settings 
+fonts.fontconfig.defaultFonts = {
+  serif     = [ "Iosevka" "Noto Serif CJK TC" ];
+  sansSerif = [ "Iosevka" "LXGW WenKai TC" ];
+  monospace = [ "Iosevka" "LXGW WenKai Mono TC" ];
+};
 
 # Configure keymap in X11
     services.xserver.xkb = {
