@@ -26,7 +26,7 @@ in
 	    zoxide
     
 	    p7zip
-
+calibre
 	    kitty
 	    mpv
 	    yazi
