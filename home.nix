@@ -24,6 +24,10 @@ in
     home.packages = with pkgs; [
 	    lsd
 	    zoxide
+    
+	    p7zip
+	    7zz
+
 	    kitty
 	    mpv
 	    yazi
@@ -57,7 +61,7 @@ in
 	    telegram-desktop
 	    firefox
 	    libreoffice
-
+	    
 	    varia	
     
 	   pavucontrol 
