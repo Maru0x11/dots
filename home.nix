@@ -56,6 +56,7 @@ in
 	    anki
 	    telegram-desktop
 	    firefox
+	    libreoffice
 
 	    varia	
     

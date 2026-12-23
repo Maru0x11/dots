@@ -34,13 +34,15 @@
     LC_TIME = "en_AU.UTF-8";
   };
 
- i18n.inputMethod = {
-	enable = true;
-	type = "fcitx5";
-	fcitx5.waylandFrontend = true;
-	fcitx5.addons = [pkgs.fcitx5-mozc
-	pkgs.fcitx5-mcbopomofo];
- };
+  i18n.inputMethod = {
+      enable = true;
+      type = "fcitx5";
+      fcitx5.waylandFrontend = true;
+      fcitx5.addons = with pkgs; [
+	  fcitx5-mozc
+	      fcitx5-chewing      # Zhuyin / Bopomofo
+	      fcitx5-gtk
+      ]; };
 
 
 #fonts 
