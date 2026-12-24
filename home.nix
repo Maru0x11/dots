@@ -50,6 +50,7 @@ in
 	    evince
 	    readest
 	    gnome-clocks
+	    audacity
 
 	    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
