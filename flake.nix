@@ -32,7 +32,7 @@
         modules = [
         	./laptop/configuration.nix
                home-manager.nixosModules.home-manager
-	       nix-flatpak.nixosModules.nix-flatpak
+	       homeManagerModules.nix-flatpak
 	      {
 		home-manager = {
 		 	   useGlobalPkgs = true;
