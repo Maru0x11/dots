@@ -46,6 +46,11 @@ in
 	    kdePackages.kdenlive
 	    xournalpp
 	    obsidian 
+	    
+	    evince
+	    readest
+	    gnome-clocks
+
 	    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.default

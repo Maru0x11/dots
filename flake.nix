@@ -3,8 +3,6 @@
 
  inputs = {
      nixpkgs.url = "nixpkgs/nixos-26.11";
-     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-
      home-manager = {
 
 		 url = "github:nix-community/home-manager/release-26.11";
@@ -32,7 +30,6 @@
         modules = [
         	./laptop/configuration.nix
                home-manager.nixosModules.home-manager
-	       homeManagerModules.nix-flatpak
 	      {
 		home-manager = {
 		 	   useGlobalPkgs = true;

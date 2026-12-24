@@ -164,17 +164,17 @@ fonts.fontconfig.defaultFonts = {
 	pulse.enable = true;
     };
 
-
-# flatpaks 
-
- services.flatpak = {
-    enable = true;
-    packages = [
-	com.bilingify.readest
-	org.gnome.Evince # document viewer
-	org.gnome.clocks
-    ];
- };
+#
+# # flatpaks 
+#
+#  services.flatpak = {
+#     enable = true;
+#     packages = [
+# 	com.bilingify.readest
+# 	org.gnome.Evince # document viewer
+# 	org.gnome.clocks
+#     ];
+#  };
 
 
 #sys packages 
