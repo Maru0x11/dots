@@ -63,7 +63,6 @@ fonts.packages = with pkgs; [
 fonts.fontconfig.defaultFonts = {
   serif = [
     "Iosevka Nerd Font Propo"
-    "Noto Serif CJK TC"
     "LXGW WenKai TC"
   ];
 
