@@ -126,8 +126,6 @@ fonts.fontconfig.defaultFonts = {
 
 
 # services 
-
-    services.flatpak.enable = true;
     services.syncthing = {
 	enable = true;
 	user = "maru"; 
@@ -165,6 +163,18 @@ fonts.fontconfig.defaultFonts = {
 	alsa.support32Bit = true;
 	pulse.enable = true;
     };
+
+
+# flatpaks 
+
+ services.flatpak = {
+    enable = true;
+    packages = [
+	com.bilingify.readest
+	org.gnome.Evince # document viewer
+	org.gnome.clocks
+    ];
+ };
 
 
 #sys packages 
