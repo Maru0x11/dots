@@ -44,42 +44,40 @@
 		fcitx5-gtk
 	]; };
 
-
 # Fonts
-    fonts.packages = with pkgs; [
-# Latin
-	nerd-fonts.iosevka
+fonts.packages = with pkgs; [
+  # Latin
+  nerd-fonts.iosevka
 
-# Traditional Chinese
-	    noto-fonts-cjk-sans
-	    noto-fonts-cjk-serif
-	    lxgw-wenkai-tc
+  # Traditional Chinese
+  noto-fonts-cjk-sans
+  noto-fonts-cjk-serif
+  lxgw-wenkai-tc
 
-# Additional fallback
-	    ipafont
-	    hanazono
-    ];
+  # Additional fallback
+  ipafont
+  hanazono
+];
 
-# font settings 
+# Font settings
+fonts.fontconfig.defaultFonts = {
+  serif = [
+    "Iosevka Nerd Font Propo"
+    "Noto Serif CJK TC"
+    "LXGW WenKai TC"
+  ];
 
-    fonts.fontconfig.defaultFonts = {
-	serif = [
-	    "Iosevka"
-		"Noto Serif CJK TC"
-		"LXGW WenKai TC"
-	];
+  sansSerif = [
+    "Iosevka Nerd Font Propo"
+    "Noto Sans CJK TC"
+    "LXGW WenKai TC"
+  ];
 
-	sansSerif = [
-	    "Iosevka"
-		"Noto Sans CJK TC"
-		"LXGW WenKai TC"
-	];
-
-	monospace = [
-	    "Iosevka"
-		"Noto Sans Mono CJK TC"
-	];
-    };
+  monospace = [
+    "Iosevka Nerd Font Mono"
+    "Noto Sans Mono CJK TC"
+  ];
+};
 
 # Configure keymap in X11
     services.xserver.xkb = {
