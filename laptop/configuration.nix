@@ -45,23 +45,41 @@
 	]; };
 
 
-    #fonts 
-
+# Fonts
     fonts.packages = with pkgs; [
-	    iosevka nerd-fonts.iosevka    
+# Latin
+	nerd-fonts.iosevka
+
+# Traditional Chinese
 	    noto-fonts-cjk-sans
-	    noto-fonts-cjk-serif ipafont
-	    hanazono  # fallback for rare CJK characters
-	    lxgw-wenkai-tc
 	    noto-fonts-cjk-serif
+	    lxgw-wenkai-tc
+
+# Additional fallback
+	    ipafont
+	    hanazono
     ];
 
 # font settings 
-fonts.fontconfig.defaultFonts = {
-  serif     = [ "Iosevka" "Noto Serif CJK TC" ];
-  sansSerif = [ "Iosevka" "LXGW WenKai TC" ];
-  monospace = [ "Iosevka" "LXGW WenKai Mono TC" ];
-};
+
+    fonts.fontconfig.defaultFonts = {
+	serif = [
+	    "Iosevka"
+		"Noto Serif CJK TC"
+		"LXGW WenKai TC"
+	];
+
+	sansSerif = [
+	    "Iosevka"
+		"Noto Sans CJK TC"
+		"LXGW WenKai TC"
+	];
+
+	monospace = [
+	    "Iosevka"
+		"Noto Sans Mono CJK TC"
+	];
+    };
 
 # Configure keymap in X11
     services.xserver.xkb = {

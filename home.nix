@@ -22,11 +22,11 @@ in
     programs.obs-studio.enable = true;
 
     home.packages = with pkgs; [
-	    lsd
+	lsd
 	    zoxide
-    
+
 	    p7zip
-calibre
+	    calibre
 	    kitty
 	    mpv
 	    yazi
@@ -48,11 +48,12 @@ calibre
 	    xournalpp
 	    obsidian 
 
+	    gnome-clocks
 	    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.default
 	    inputs.bookokrat.packages.${pkgs.stdenv.hostPlatform.system}.default
-	    
+
 	    qbittorrent
 	    tauon
 	    vesktop 
@@ -60,18 +61,18 @@ calibre
 	    telegram-desktop
 	    firefox
 	    libreoffice
-	    
-	    varia	
-    
-	   pavucontrol 
 
-    #dev
-	   rustup
-	   ninja
-	   cmake
-	   gnumake
-	   python3
-	   # clang
+	    varia	
+
+	    pavucontrol 
+
+#dev
+	    rustup
+	    ninja
+	    cmake
+	    gnumake
+	    python3
+# clang
 	    gcc
 	    git
 	    neovim
