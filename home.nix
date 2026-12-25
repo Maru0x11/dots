@@ -66,8 +66,11 @@ in
 	    libreoffice
 
 	    varia	
-
 	    pavucontrol 
+
+	    #img viewer 
+	    imv
+	    whisrs
 
 #dev
 	    rustup
