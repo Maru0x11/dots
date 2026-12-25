@@ -17,6 +17,10 @@
 # Enable networking
     networking.networkmanager.enable = true;
 
+# testing zram compression 
+zramSwap.enable = true;
+
+
 # Set your time zone.
     time.timeZone = "Africa/Cairo";
 
@@ -183,7 +187,7 @@ fonts.fontconfig.defaultFonts = {
 	    zsh
 
 	    asusctl
-
+	    btop
 	    xwayland-satellite
 	    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
 

@@ -61,7 +61,7 @@ in
 	    tauon
 	    vesktop 
 	    anki
-	    telegram-desktop
+	    # telegram-desktop
 	    firefox
 	    libreoffice
 

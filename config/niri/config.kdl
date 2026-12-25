@@ -61,7 +61,7 @@ layout {
 // Autostart
 spawn-at-startup "sh" "-lc" "noctalia"
 spawn-at-startup "sh" "-lc" "awww-daemon"
-spawn-at-startup "sh" "-lc" "fcitx5 -d --replace"
+spawn-at-startup "sh" "-lc" "fcitx5 -d"
 spawn-at-startup "sh" "-lc" "wl-copy --clear; exec vicinae server"
 spawn-at-startup "easyeffects --service-mode"
 
